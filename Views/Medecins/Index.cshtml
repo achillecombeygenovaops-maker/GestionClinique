@@ -1,0 +1,40 @@
+@model IEnumerable<GestionClinique.Models.Medecin>
+@{ ViewData["Title"] = "Médecins"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 m-0">Médecins</h1>
+    <a asp-action="Create" class="btn btn-primary">Ajouter un médecin</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p>Aucun médecin enregistré. Ajoutez le premier.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white">
+            <thead>
+                <tr><th>Nom</th><th>Prénom</th><th>Spécialité</th><th>Téléphone</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Model)
+                {
+                    <tr>
+                        <td>@m.Nom</td>
+                        <td>@m.Prenom</td>
+                        <td>@m.Specialite</td>
+                        <td>@m.Telephone</td>
+                        <td class="text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@m.Id" class="btn btn-sm btn-outline-primary">Modifier</a>
+                            <form asp-action="Delete" asp-route-id="@m.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Supprimer ce médecin ?');">
+                                <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

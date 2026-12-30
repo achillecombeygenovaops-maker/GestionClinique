@@ -1,0 +1,13 @@
+@model GestionClinique.Models.Medecin
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+@foreach (var champ in new[] { "Nom", "Prenom", "Specialite", "Telephone" })
+{
+    <div class="mb-3">
+        <label for="@champ" class="form-label">@Html.DisplayName(champ)</label>
+        @Html.TextBox(champ, null, new { @class = "form-control" })
+        @Html.ValidationMessage(champ, "", new { @class = "text-danger" })
+    </div>
+}
+<button type="submit" class="btn btn-primary">Enregistrer</button>
+<a asp-action="Index" class="btn btn-link">Annuler</a>

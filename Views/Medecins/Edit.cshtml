@@ -1,0 +1,12 @@
+@model GestionClinique.Models.Medecin
+@{ ViewData["Title"] = "Modifier le médecin"; }
+
+<h1 class="h3 mb-3">Modifier le médecin</h1>
+<form asp-action="Edit" method="post" style="max-width:32rem">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Form" model="Model" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
