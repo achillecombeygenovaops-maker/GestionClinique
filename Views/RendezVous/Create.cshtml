@@ -1,0 +1,37 @@
+@model GestionClinique.Models.RendezVous
+
+<h2>Nouveau rendez-vous</h2>
+
+<form asp-action="Create" method="post" class="mt-3">
+    <div class="mb-3">
+        <label class="form-label">ID Patient</label>
+        <input asp-for="PatientId" type="number" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">ID Médecin</label>
+        <input asp-for="MedecinId" type="number" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Date et Heure</label>
+        <input asp-for="DateHeure" type="datetime-local" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Motif</label>
+        <input asp-for="Motif" type="text" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Statut</label>
+        <select asp-for="Statut" class="form-select">
+            <option value="Planifié">Planifié</option>
+            <option value="Terminé">Terminé</option>
+            <option value="Annulé">Annulé</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Enregistrer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

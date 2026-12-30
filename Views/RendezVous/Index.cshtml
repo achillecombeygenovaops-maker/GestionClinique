@@ -1,0 +1,37 @@
+@model List<GestionClinique.Models.RendezVous>
+
+<h2>Liste des rendez-vous</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">+ Nouveau rendez-vous</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>ID Patient</th>
+            <th>ID Médecin</th>
+            <th>Date et Heure</th>
+            <th>Motif</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var rdv in Model)
+        {
+            <tr>
+                <td>@rdv.Id</td>
+                <td>@rdv.PatientId</td>
+                <td>@rdv.MedecinId</td>
+                <td>@rdv.DateHeure.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@rdv.Motif</td>
+                <td>@rdv.Statut</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@rdv.Id" class="btn btn-sm btn-warning">Modifier</a>
+                    <a asp-action="Delete" asp-route-id="@rdv.Id" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Supprimer ce rendez-vous ?');">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
