@@ -1,0 +1,32 @@
+
+@model List<GestionClinique.Models.Patient>
+
+    <h2>Liste des patients</h2>
+    <a asp-action="Create" class="btn btn-primary">Ajouter un patient</a>
+
+    <table class="table">
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Date de naissance</th>
+            <th>Téléphone</th>
+            <th>Adresse</th>
+            <th>Actions</th>
+        </tr>
+        @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Nom</td>
+            <td>@p.prenom</td>
+            <td>@p.DateNaissance.ToString("dd/MM/yyyy")</td>
+            <td>@p.Telephone</td>
+            <td>@p.Adresse</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-warning">Modifier</a>
+                <form asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-danger">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </table>
