@@ -1,0 +1,25 @@
+@model GestionClinique.Models.Patient
+
+<h2>Modifier un patient</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <label>Nom</label>
+    <input asp-for="Nom" class="form-control" required />
+
+    <label>Prénom</label>
+    <input asp-for="prenom" class="form-control" required />
+
+    <label>Date de naissance</label>
+    <input asp-for="DateNaissance" type="date" class="form-control" required />
+
+    <label>Téléphone</label>
+    <input asp-for="Telephone" class="form-control" required />
+
+    <label>Adresse</label>
+    <input asp-for="Adresse" class="form-control" required />
+
+    <button type="submit" class="btn btn-success mt-3">Enregistrer</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Retour</a>
+</form>
