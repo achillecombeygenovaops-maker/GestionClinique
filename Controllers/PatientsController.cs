@@ -26,5 +26,28 @@ namespace GestionClinique.Controllers
             Patients.Add(patient);
             return RedirectToAction("Index");
         }
+
+        public IActionResult Edit(int id)
+        {
+            var patient = Patients.FirstOrDefault(p => p.Id == id);
+            if (patient == null) return NotFound();
+            return View(patient);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(Patient patient)
+        {
+            var index = Patients.FindIndex(p => p.Id == patient.Id);
+            if (index == -1) return NotFound();
+            Patients[index] = patient;
+            return RedirectToAction("Index");
+        }
+
+        [HttpPost]
+        public IActionResult Delete(int id)
+        {
+            Patients.RemoveAll(p => p.Id == id);
+            return RedirectToAction("Index");
+        }
     }
 }
