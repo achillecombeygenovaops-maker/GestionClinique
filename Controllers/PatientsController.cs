@@ -6,6 +6,7 @@ namespace GestionClinique.Controllers
     public class PatientsController : Controller
     {
         public static List<Patient> Patients = new List<Patient>();
+        private static int _nextId = 1;
 
 
         public IActionResult Index()
@@ -22,7 +23,8 @@ namespace GestionClinique.Controllers
         [HttpPost]
         public IActionResult Create(Patient patient)
         {
-            patient.Id = Patients.Count == 0 ? 1 : Patients.Max(p => p.Id) + 1;
+            if (!ModelState.IsValid) return View(patient);
+            patient.Id = _nextId++;
             Patients.Add(patient);
             return RedirectToAction("Index");
         }
@@ -39,6 +41,7 @@ namespace GestionClinique.Controllers
         {
             var index = Patients.FindIndex(p => p.Id == patient.Id);
             if (index == -1) return NotFound();
+            if (!ModelState.IsValid) return View(patient);
             Patients[index] = patient;
             return RedirectToAction("Index");
         }

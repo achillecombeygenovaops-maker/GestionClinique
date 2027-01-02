@@ -15,12 +15,13 @@ else
     <div class="table-responsive">
         <table class="table table-hover align-middle bg-white">
             <thead>
-                <tr><th>Nom</th><th>Prénom</th><th>Spécialité</th><th>Téléphone</th><th>Actions</th></tr>
+                <tr><th>ID</th><th>Nom</th><th>Prénom</th><th>Spécialité</th><th>Téléphone</th><th>Actions</th></tr>
             </thead>
             <tbody>
                 @foreach (var m in Model)
                 {
                     <tr>
+                        <td>@m.Id</td>
                         <td>@m.Nom</td>
                         <td>@m.Prenom</td>
                         <td>@m.Specialite</td>

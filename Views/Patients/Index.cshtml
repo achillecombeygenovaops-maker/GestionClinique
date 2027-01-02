@@ -6,6 +6,7 @@
 
     <table class="table">
         <tr>
+            <th>ID</th>
             <th>Nom</th>
             <th>Prénom</th>
             <th>Date de naissance</th>
@@ -16,6 +17,7 @@
         @foreach (var p in Model)
     {
         <tr>
+            <td>@p.Id</td>
             <td>@p.Nom</td>
             <td>@p.prenom</td>
             <td>@p.DateNaissance.ToString("dd/MM/yyyy")</td>

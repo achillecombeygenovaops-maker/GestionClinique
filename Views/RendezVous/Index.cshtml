@@ -28,8 +28,10 @@
                 <td>@rdv.Statut</td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@rdv.Id" class="btn btn-sm btn-warning">Modifier</a>
-                    <a asp-action="Delete" asp-route-id="@rdv.Id" class="btn btn-sm btn-danger"
-                       onclick="return confirm('Supprimer ce rendez-vous ?');">Supprimer</a>
+                    <form asp-action="Delete" asp-route-id="@rdv.Id" method="post" class="d-inline"
+                          onsubmit="return confirm('Supprimer ce rendez-vous ?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                    </form>
                 </td>
             </tr>
         }

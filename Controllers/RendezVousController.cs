@@ -25,6 +25,9 @@ namespace GestionClinique.Controllers
         [HttpPost]
         public IActionResult Create(RendezVous rdv)
         {
+            VerifierPatientEtMedecin(rdv);
+            if (!ModelState.IsValid) return View(rdv);
+
             rdv.Id = _prochainId++;
             _rendezVous.Add(rdv);
             return RedirectToAction("Index");
@@ -45,6 +48,9 @@ namespace GestionClinique.Controllers
             var existant = _rendezVous.FirstOrDefault(r => r.Id == rdv.Id);
             if (existant == null) return NotFound();
 
+            VerifierPatientEtMedecin(rdv);
+            if (!ModelState.IsValid) return View(rdv);
+
             existant.PatientId = rdv.PatientId;
             existant.MedecinId = rdv.MedecinId;
             existant.DateHeure = rdv.DateHeure;
@@ -54,7 +60,8 @@ namespace GestionClinique.Controllers
             return RedirectToAction("Index");
         }
 
-        // 4. SUPPRIMER un rendez-vous
+        // 4. SUPPRIMER un rendez-vous (en POST, car cela modifie les données)
+        [HttpPost]
         public IActionResult Delete(int id)
         {
             var rdv = _rendezVous.FirstOrDefault(r => r.Id == id);
@@ -63,6 +70,16 @@ namespace GestionClinique.Controllers
                 _rendezVous.Remove(rdv);
             }
             return RedirectToAction("Index");
+        }
+
+        // Relie les modules : le patient et le médecin doivent exister dans leurs listes
+        private void VerifierPatientEtMedecin(RendezVous rdv)
+        {
+            if (!PatientsController.Patients.Any(p => p.Id == rdv.PatientId))
+                ModelState.AddModelError("PatientId", "Aucun patient avec cet ID");
+
+            if (!MedecinsController.Liste.Any(m => m.Id == rdv.MedecinId))
+                ModelState.AddModelError("MedecinId", "Aucun médecin avec cet ID");
         }
     }
 }
